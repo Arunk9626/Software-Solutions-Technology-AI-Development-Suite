@@ -1,0 +1,6 @@
+{
+  "name": "Software Solutions Technology",
+  "description": "AI-powered multi-language Integrated Development Environment with real-time diagnostics, compiler integration, sandboxed execution, intelligent debugging, unit testing, diff-based patch approval, terminal, source control, and project backups.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

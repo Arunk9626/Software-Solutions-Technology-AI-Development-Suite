@@ -1,0 +1,141 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: var(--surface-canvas);
+  --color-panel: var(--surface-panel);
+  --color-elevated: var(--surface-elevated);
+  --color-hover: var(--surface-hover);
+  --color-hairline: var(--border-hairline);
+  --color-hairline-strong: var(--border-hairline-strong);
+  --color-ink: var(--text-primary);
+  --color-ink-muted: var(--text-secondary);
+  --color-ink-faint: var(--text-tertiary);
+  --color-accent: var(--color-accent-primary);
+  --color-accent-hover: var(--color-accent-primary-hover);
+  --color-ok: var(--status-ok);
+  --color-warn: var(--status-warn);
+  --color-err: var(--status-err);
+}
+
+:root {
+  --surface-canvas: #f8fafc;
+  --surface-panel: #ffffff;
+  --surface-elevated: #f1f5f9;
+  --surface-hover: #e2e8f0;
+  --border-hairline: rgba(15, 23, 42, 0.1);
+  --border-hairline-strong: rgba(15, 23, 42, 0.18);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-tertiary: #64748b;
+  --color-accent-primary: #2563eb;
+  --color-accent-primary-hover: #1d4ed8;
+  --status-ok: #15803d;
+  --status-warn: #b45309;
+  --status-err: #b91c1c;
+}
+
+.dark {
+  --surface-canvas: #0b0f14;
+  --surface-panel: #10161f;
+  --surface-elevated: #161e2a;
+  --surface-hover: #1f2a3a;
+  --border-hairline: rgba(148, 163, 184, 0.14);
+  --border-hairline-strong: rgba(148, 163, 184, 0.26);
+  --text-primary: #e6edf3;
+  --text-secondary: #9aa7b8;
+  --text-tertiary: #6e7d91;
+  --color-accent-primary: #3b82f6;
+  --color-accent-primary-hover: #2563eb;
+  --status-ok: #22c55e;
+  --status-warn: #f59e0b;
+  --status-err: #ef4444;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--font-sans);
+}
+
+/* Crisp IDE Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-hairline-strong);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-tertiary);
+}
+
+/* CodeMirror Integration Overrides */
+.cm-editor {
+  height: 100%;
+  font-family: var(--font-mono) !important;
+  font-size: 13px;
+  line-height: 1.6;
+  background-color: var(--surface-canvas) !important;
+  color: var(--text-primary);
+}
+.cm-editor.cm-focused {
+  outline: none;
+}
+.cm-scroller {
+  font-family: var(--font-mono) !important;
+  overflow: auto;
+}
+.cm-gutters {
+  background-color: var(--surface-panel) !important;
+  border-right: 1px solid var(--border-hairline) !important;
+  color: var(--text-tertiary) !important;
+  font-variant-numeric: tabular-nums;
+}
+.cm-activeLineGutter {
+  background-color: var(--surface-elevated) !important;
+  color: var(--text-primary) !important;
+}
+.cm-activeLine {
+  background-color: rgba(59, 130, 246, 0.08) !important;
+}
+.cm-breakpoint-gutter {
+  width: 18px;
+  cursor: pointer;
+}
+.cm-breakpoint-marker {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  background: #ef4444;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+.cm-line-error {
+  background-color: rgba(239, 68, 68, 0.14) !important;
+}
+.cm-line-warning {
+  background-color: rgba(245, 158, 11, 0.12) !important;
+}
+.cm-line-debug-active {
+  background-color: rgba(59, 130, 246, 0.22) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
